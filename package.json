@@ -1,0 +1,33 @@
+{
+  "name": "najiz-exporter",
+  "description": "User-controlled export of Najiz case data to CSV",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:fixtures": "wxt --mode fixtures",
+    "build": "wxt build",
+    "build:fixtures": "wxt build --mode fixtures",
+    "zip": "wxt zip",
+    "fixtures": "node scripts/serve-fixtures.mjs",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>قائمة القضايا – صفحة تجريبية</title>
+  </head>
+  <body>
+    <p>صفحة وهمية للاختبار. جميع البيانات مختلقة ولا تمثل بنية ناجز.</p>
+    <main>
+      <h1>قائمة القضايا</h1>
+      <div id="content" aria-busy="true">جارٍ التحميل</div>
+    </main>
+    <script>
+      // Renders late and row by row, like a single-page app.
+      const content = document.querySelector('#content');
+      setTimeout(() => {
+        content.innerHTML =
+          '<table id="cases"><thead><tr><th>رقم القضية</th><th>المدعي</th></tr></thead><tbody></tbody></table>';
+        const body = content.querySelector('tbody');
+        body.insertAdjacentHTML('beforeend', '<tr><td>4500000010</td><td>طرف أول</td></tr>');
+        setTimeout(() => {
+          body.insertAdjacentHTML('beforeend', '<tr><td>4500000011</td><td>طرف ثانٍ</td></tr>');
+          content.removeAttribute('aria-busy');
+        }, 300);
+      }, 600);
+    </script>
+  </body>
+</html>

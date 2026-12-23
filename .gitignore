@@ -1,0 +1,8 @@
+node_modules
+.output
+.wxt
+docs/
+*.log
+.env*
+# Exported case data must never be committed
+najiz-*.csv
