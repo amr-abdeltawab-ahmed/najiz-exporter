@@ -103,7 +103,7 @@ describe('CSV', () => {
   it('starts with a UTF-8 BOM and the documented header', async () => {
     const csv = toCsv('cases', []);
     const bytes = new Uint8Array(await new Blob([csv]).arrayBuffer());
-    expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    expect(Array.from(bytes.slice(0, 3))).toEqual([0xef, 0xbb, 0xbf]);
     expect(csv.slice(1).trim()).toBe(
       'case_number,case_title,case_type,case_date,plaintiff,defendant,client_name,client_role,capacity,court,court_degree,circuit_number,case_status,judgment_result,description,source_url,extracted_at',
     );
