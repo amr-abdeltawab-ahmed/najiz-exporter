@@ -9,7 +9,7 @@
 
 ## Reporting a vulnerability
 
-Report it privately through GitHub: [open a private report](https://github.com/amr-abdeltawab-ahmed/najiz-eporter/security/advisories/new). Please do not open a public issue, pull request or discussion about it, and do not publish details before a fix is available.
+Report it privately through GitHub: [open a private report](https://github.com/amr-abdeltawab-ahmed/najiz-exporter/security/advisories/new). Please do not open a public issue, pull request or discussion about it, and do not publish details before a fix is available.
 
 Include the version or commit, the steps to reproduce it, and what an attacker could do. Leave out real personal data, case data, passwords and tokens.
 

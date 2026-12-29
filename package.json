@@ -1,5 +1,5 @@
 {
-  "name": "najiz-eporter",
+  "name": "najiz-exporter",
   "description": "Unofficial Chrome extension that exports the Najiz case data you can see to CSV",
   "private": true,
   "version": "0.1.0",
@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/amr-abdeltawab-ahmed/najiz-eporter.git"
+    "url": "git+https://github.com/amr-abdeltawab-ahmed/najiz-exporter.git"
   },
   "engines": {
     "node": ">=22"

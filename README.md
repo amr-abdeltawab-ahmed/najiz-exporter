@@ -1,6 +1,6 @@
 # Najiz Exporter
 
-[![CI](https://github.com/amr-abdeltawab-ahmed/najiz-eporter/actions/workflows/ci.yml/badge.svg)](https://github.com/amr-abdeltawab-ahmed/najiz-eporter/actions/workflows/ci.yml)
+[![CI](https://github.com/amr-abdeltawab-ahmed/najiz-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/amr-abdeltawab-ahmed/najiz-exporter/actions/workflows/ci.yml)
 [![License: proprietary](https://img.shields.io/badge/license-proprietary-lightgrey)](LICENSE)
 
 **An unofficial Chrome extension that exports the Najiz case data you can already see to CSV.** A lawyer opens a page, reviews what was read, and saves it on their own computer. The interface is in Arabic.
@@ -26,8 +26,8 @@
 You need [Node.js](https://nodejs.org/) 22 or later and Chrome 116 or later.
 
 ```sh
-git clone https://github.com/amr-abdeltawab-ahmed/najiz-eporter.git
-cd najiz-eporter
+git clone https://github.com/amr-abdeltawab-ahmed/najiz-exporter.git
+cd najiz-exporter
 npm ci
 npm run build
 ```
