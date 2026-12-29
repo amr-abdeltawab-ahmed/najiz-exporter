@@ -7,7 +7,10 @@ import { toAsciiDigits } from './text';
  */
 export function normalizeDate(value: string | null): string | null {
   if (value === null) return null;
-  const text = toAsciiDigits(value).replace(/[\u200e\u200f]/g, '').replace(/\s*م$/, '').trim();
+  const text = toAsciiDigits(value)
+    .replace(/[\u200e\u200f]/g, '')
+    .replace(/\s*م$/, '')
+    .trim();
 
   const yearFirst = /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/.exec(text);
   if (yearFirst) return toIso(+yearFirst[1]!, +yearFirst[2]!, +yearFirst[3]!) ?? value;

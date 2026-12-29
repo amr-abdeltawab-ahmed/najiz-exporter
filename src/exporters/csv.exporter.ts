@@ -3,7 +3,7 @@ import type { RecordKind, RecordMap } from '../types/records';
 
 type Columns<K extends RecordKind> = [header: string, field: keyof RecordMap[K] & string][];
 
-/** Stable schema, documented in README.md. Phase 2 imports depend on it. */
+/** Stable schema, documented in README.md. Changing it breaks anything that imports the files. */
 export const CSV_COLUMNS: { [K in RecordKind]: Columns<K> } = {
   cases: [
     ['case_number', 'caseNumber'],

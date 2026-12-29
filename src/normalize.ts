@@ -39,7 +39,7 @@ const normalizers: { [K in RecordKind]: (raw: RawRecord, context: Context) => Re
     documentName: raw.documentName ?? null,
     documentType: raw.documentType ?? null,
     documentUrl: raw.documentUrl ?? null,
-    // Set by the extension, not by Najiz: Phase 1 never downloads the files themselves.
+    // Set by the extension, not by Najiz: the files themselves are never downloaded.
     downloadStatus: 'metadata_only',
     extractedAt,
   }),

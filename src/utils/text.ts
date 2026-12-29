@@ -10,12 +10,15 @@ export function toAsciiDigits(value: string): string {
 
 /** Comparison form of a label: no marks, one alef form, single spaces, no trailing colon. */
 export function normalizeLabel(value: string): string {
-  return value
-    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u064b-\u0652\u0640]/g, '')
-    .replace(/[أإآ]/g, 'ا')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/\s*:$/, '');
+  return (
+    value
+      // oxlint-disable-next-line no-misleading-character-class -- removing lone marks is the point
+      .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u064b-\u0652\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/\s*:$/, '')
+  );
 }
 
 export function cleanText(value: string): string | null {
@@ -38,7 +41,8 @@ function collect(node: Node): string {
   if (node.nodeType !== 1) return '';
   const element = node as Element;
   if (element.tagName === 'BR') return '\n';
-  if (['SCRIPT', 'STYLE', 'TEMPLATE', 'INPUT', 'SELECT', 'TEXTAREA'].includes(element.tagName) || isHidden(element)) return '';
+  if (['SCRIPT', 'STYLE', 'TEMPLATE', 'INPUT', 'SELECT', 'TEXTAREA'].includes(element.tagName) || isHidden(element))
+    return '';
   const inner = Array.from(element.childNodes, collect).join('');
   return BLOCK_TAGS.has(element.tagName) ? `\n${inner}\n` : inner;
 }

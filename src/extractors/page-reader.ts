@@ -57,7 +57,9 @@ function readLabelledCards(kind: RecordKind, pairs: Pair[]): KindContent | null 
     const inside = pairs.filter((pair) => card.contains(pair.element));
     // "الحالة" on its own is only clear when the card describes a single kind of record.
     const alone = RECORD_KINDS.every(
-      (other) => other === kind || !inside.some((pair) => fieldFor(other, pair.label, false) && !fieldFor(kind, pair.label, false)),
+      (other) =>
+        other === kind ||
+        !inside.some((pair) => fieldFor(other, pair.label, false) && !fieldFor(kind, pair.label, false)),
     );
     const { record, unmapped: seen } = toRecord(kind, inside, alone);
     if (kind === 'documents') {
@@ -83,7 +85,9 @@ function readSessionCards(nodes: Text[], pairs: Pair[], headings: Heading[]): Ki
   const heading = headings.find(({ kind }) => kind === 'sessions');
   if (!heading) return null;
 
-  const dates = nodes.filter((node) => DATE.test(toAsciiDigits(node.data)) && toAsciiDigits(node.data).trim().length <= 40);
+  const dates = nodes.filter(
+    (node) => DATE.test(toAsciiDigits(node.data)) && toAsciiDigits(node.data).trim().length <= 40,
+  );
   let section: Element | null = heading.node.parentElement;
   while (section && !dates.some((node) => section!.contains(node))) section = section.parentElement;
   if (!section) return null;
@@ -101,7 +105,11 @@ function readSessionCards(nodes: Text[], pairs: Pair[], headings: Heading[]): Ki
   const anchors = dates.filter((node) => section.contains(node)).map((node) => node.parentElement!);
   for (const card of isolate(anchors, heading.node)) {
     const texts = inSection.filter((node) => card.contains(node));
-    const { record, unmapped: seen } = toRecord('sessions', pairs.filter((pair) => card.contains(pair.element)), true);
+    const { record, unmapped: seen } = toRecord(
+      'sessions',
+      pairs.filter((pair) => card.contains(pair.element)),
+      true,
+    );
     const joined = toAsciiDigits(texts.map((node) => node.data).join(' \n '));
     const title = texts[0]?.data.trim();
 
@@ -123,7 +131,11 @@ function isolate(anchors: Element[], outside?: Node): Element[] {
   }
   return unique.map((anchor) => {
     let card = anchor;
-    while (card.parentElement && counts.get(card.parentElement) === 1 && !(outside && card.parentElement.contains(outside))) {
+    while (
+      card.parentElement &&
+      counts.get(card.parentElement) === 1 &&
+      !(outside && card.parentElement.contains(outside))
+    ) {
       card = card.parentElement;
     }
     return card;
@@ -141,14 +153,17 @@ function countedHeading(node: Text): Heading[] {
   const parent = node.parentElement!;
   for (const text of [node.data, parent.textContent ?? '', parent.parentElement?.textContent ?? '']) {
     const match = COUNTED.exec(normalizeLabel(toAsciiDigits(text)));
-    const kind = match && RECORD_KINDS.find((k) => COUNTED_HEADINGS[k].some((name) => normalizeLabel(name) === match[1]));
+    const kind =
+      match && RECORD_KINDS.find((k) => COUNTED_HEADINGS[k].some((name) => normalizeLabel(name) === match[1]));
     if (kind) return [{ kind, total: Number(match[2]), node }];
   }
   return [];
 }
 
 function onlyCaseNumber(pairs: Pair[]): string | null {
-  const numbers = new Set(pairs.flatMap((pair) => (fieldFor('cases', pair.label, false) === 'caseNumber' && pair.value ? [pair.value] : [])));
+  const numbers = new Set(
+    pairs.flatMap((pair) => (fieldFor('cases', pair.label, false) === 'caseNumber' && pair.value ? [pair.value] : [])),
+  );
   return numbers.size === 1 ? [...numbers][0]! : null;
 }
 

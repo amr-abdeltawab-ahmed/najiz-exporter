@@ -15,7 +15,15 @@ export function RecordsTable({ kind, items, onSelect }: Props) {
 
   return (
     <>
-      <button className="link" onClick={() => onSelect(items.map((item) => item.id), !allSelected)}>
+      <button
+        className="link"
+        onClick={() =>
+          onSelect(
+            items.map((item) => item.id),
+            !allSelected,
+          )
+        }
+      >
         {allSelected ? 'إلغاء تحديد الكل' : 'تحديد الكل'}
       </button>
       <div className="table-scroll" tabIndex={0} role="region" aria-label={`معاينة ${KIND_LABELS[kind]}`}>

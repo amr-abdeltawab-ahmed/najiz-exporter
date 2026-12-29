@@ -81,7 +81,8 @@ function holdsValue(start: Node, element: Element, label: string): boolean {
   const inner = Array.from(element.querySelectorAll('*'));
   if (inner.some((child) => isKnownLabel(normalizeLabel(child.textContent ?? '')))) return false;
   // A twin of the label's own box with several parts is another label/value box.
-  const isTwin = start.nodeType === 1 && startElement.tagName === element.tagName && startElement.className === element.className;
+  const isTwin =
+    start.nodeType === 1 && startElement.tagName === element.tagName && startElement.className === element.className;
   return !(isTwin && element.childElementCount > 1);
 }
 

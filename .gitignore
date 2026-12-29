@@ -1,8 +1,22 @@
-node_modules
-.output
-.wxt
+node_modules/
+.output/
+.wxt/
+coverage/
 docs/
 *.log
-.env*
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+*:Zone.Identifier
+
+# Extension packages and signing keys
+*.zip
+*.crx
+*.pem
+
 # Exported case data must never be committed
 najiz-*.csv

@@ -61,30 +61,32 @@ describe('merging', () => {
   });
 
   it('keeps and flags records that share a case number but differ', () => {
-    const { items } = mergeRecords('cases', [], [
-      aCase({ caseNumber: '1', court: 'أ' }),
-      aCase({ caseNumber: '1', court: 'ب' }),
-    ]);
+    const { items } = mergeRecords(
+      'cases',
+      [],
+      [aCase({ caseNumber: '1', court: 'أ' }), aCase({ caseNumber: '1', court: 'ب' })],
+    );
     expect(items).toHaveLength(2);
     expect(items.every((item) => item.possibleDuplicate && !item.selected)).toBe(true);
   });
 
   it('drops repeated sessions but keeps other times on the same day', () => {
     const session = { caseNumber: '1', sessionDate: '2026/03/15', sessionTime: '10:00' };
-    const { items, merged } = mergeRecords('sessions', [], [
-      aSession(session),
-      aSession(session),
-      aSession({ ...session, sessionTime: '12:00' }),
-    ]);
+    const { items, merged } = mergeRecords(
+      'sessions',
+      [],
+      [aSession(session), aSession(session), aSession({ ...session, sessionTime: '12:00' })],
+    );
     expect(merged).toBe(1);
     expect(items.map((item) => item.record.sessionTime)).toEqual(['10:00', '12:00']);
   });
 
   it('does not treat equal document names as the same document', () => {
-    const { items } = mergeRecords('documents', [], [
-      aDocument({ caseNumber: '1', documentName: 'مذكرة' }),
-      aDocument({ caseNumber: '1', documentName: 'مذكرة' }),
-    ]);
+    const { items } = mergeRecords(
+      'documents',
+      [],
+      [aDocument({ caseNumber: '1', documentName: 'مذكرة' }), aDocument({ caseNumber: '1', documentName: 'مذكرة' })],
+    );
     expect(items).toHaveLength(2);
     expect(items.every((item) => item.possibleDuplicate)).toBe(true);
   });
@@ -103,7 +105,7 @@ describe('CSV', () => {
   it('starts with a UTF-8 BOM and the documented header', async () => {
     const csv = toCsv('cases', []);
     const bytes = new Uint8Array(await new Blob([csv]).arrayBuffer());
-    expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    expect(Array.from(bytes.slice(0, 3))).toEqual([0xef, 0xbb, 0xbf]);
     expect(csv.slice(1).trim()).toBe(
       'case_number,case_title,case_type,case_date,plaintiff,defendant,client_name,client_role,capacity,court,court_degree,circuit_number,case_status,judgment_result,description,source_url,extracted_at',
     );

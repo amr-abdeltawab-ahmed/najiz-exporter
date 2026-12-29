@@ -1,39 +1,53 @@
 # Najiz Exporter
 
-A Chrome extension that lets a lawyer export the Najiz case data they can already see to CSV files on their own
-computer. The interface is in Arabic.
+[![CI](https://github.com/amr-abdeltawab-ahmed/najiz-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/amr-abdeltawab-ahmed/najiz-exporter/actions/workflows/ci.yml)
+[![License: proprietary](https://img.shields.io/badge/license-proprietary-lightgrey)](LICENSE)
 
-## Status
+**An unofficial Chrome extension that exports the Najiz case data you can already see to CSV.** A lawyer opens a page, reviews what was read, and saves it on their own computer. The interface is in Arabic.
 
-Phase 1, export to CSV, is written. The automated tests pass, and the extension works in Chromium on mock pages.
-The exported files open correctly in Excel. **It has not been tried on a live Najiz page.**
+> [!IMPORTANT]
+> This is an independent project. It is not affiliated with or endorsed by Najiz, the Saudi Ministry of Justice or any other government entity. Version 0.1.0 is a **pre-release**: it has been tested on mock pages only, and the live Najiz integration has **not been verified**. Before you use it, check the Najiz terms of use and your own duties of confidentiality.
 
-## What it does
+<img src=".github/images/panel.png" alt="The side panel after reading a mock cases list: three cases found, one of them flagged because its number is missing" width="380">
 
-It reads the cases, sessions and documents shown on an open Najiz page, lets the lawyer review them, and saves each
-kind as a separate CSV file.
+[Features](#features) · [Quick start](#quick-start) · [Usage](#usage) · [CSV format](#csv-format) · [How it works](#how-it-works) · [Security](#security) · [Development](#development) · [License](#license)
 
-It reads only the page on screen, and only after a button press. It never logs in, clicks, changes page, calls the
-Najiz API or sends data to a server. Records are held in the panel's memory and are lost when it closes.
+## Features
 
-## Install
+- **Cases, sessions and documents**, each saved as its own CSV file. For documents, that is the name, type and link, not the file.
+- **Review before export.** Records with missing data or a possible duplicate are highlighted and left out until you tick them.
+- **Several pages into one file.** Records from each page are added to the ones you have, and repeated ones are merged.
+- **Nothing is dropped silently.** Unreadable rows, labels without a column and further pages are reported.
+- **Files that open in Excel**, with Arabic text intact and formulas neutralized.
+- **Only on request.** It reads the open page after a button press. It never logs in, clicks, changes page, calls the Najiz API or sends data to a server.
 
-Requires Node.js and Chrome 116 or later.
+## Quick start
 
-1. Build the extension:
+You need [Node.js](https://nodejs.org/) 22 or later and Chrome 116 or later.
 
-   ```bash
-   npm install
-   npm run build
-   ```
+```sh
+git clone https://github.com/amr-abdeltawab-ahmed/najiz-exporter.git
+cd najiz-exporter
+npm ci
+npm run build
+```
 
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and pick the `.output/chrome-mv3` folder.
-4. Reload any Najiz tab that was already open.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Choose **Load unpacked** and pick the `.output/chrome-mv3` folder.
+3. Reload any Najiz tab that was already open.
 
 After rebuilding, press the reload icon on the extension's card, then reload the Najiz tab.
 
-## How to use
+### Try it without Najiz
+
+```sh
+npm run build:fixtures
+npm run fixtures
+```
+
+Load `.output/chrome-mv3-fixtures` instead, open <http://localhost:4173> and pick a mock page. This build works only on that address, and all its data is invented.
+
+## Usage
 
 1. **Open Najiz.** Log in as usual and open a cases list, a case, its sessions or its documents. Wait for the data to
    appear.
@@ -55,34 +69,11 @@ Export before closing the panel: closing it, or pressing **مسح النتائج
 | The panel says | What to do |
 | --- | --- |
 | لا يمكن الوصول إلى هذه الصفحة | Make sure the tab is on `najiz.sa` or `new.najiz.sa`, then reload it. |
-| صفحة غير مدعومة | Open a supported page, wait for the data and check again. If it is one, press **نسخ وصف بنية الصفحة (دون القيم)**, review the copied outline and send it to the developer. |
+| صفحة غير مدعومة | Open a supported page, wait for the data and check again. If it is one, press **نسخ وصف بنية الصفحة (دون القيم)**, review the copied outline and attach it to an issue. |
 | لم يكتمل تحميل الصفحة في الوقت المحدد | Wait for the data to appear, then extract again. |
 | تعذرت قراءة الصف | That row was skipped because its layout is unusual. Copy it by hand. |
 
-### Try it without Najiz
-
-```bash
-npm run build:fixtures
-npm run fixtures
-```
-
-Load `.output/chrome-mv3-fixtures` instead, open `http://localhost:4173` and pick a mock page. This build works only on
-that address, and all its data is invented.
-
-## Development
-
-```bash
-npm test
-npm run typecheck
-```
-
-Page reading relies on visible Arabic labels, never on CSS classes. If Najiz uses other wording, edit
-`src/extractors/labels.ts`. The panel's "نسخ وصف بنية الصفحة (دون القيم)" button copies an outline of the page with
-values masked. Review the outline before sharing it.
-
-**Never commit real case data.** Fixtures in `tests/fixtures/` must contain invented data only.
-
-## Known limitations
+### Known limitations
 
 - Only the page on screen is read. For a list with several pages, move to the next page and extract again.
 - A session's status is not read when the page shows it without a label.
@@ -111,3 +102,65 @@ Rules for anything that imports these files:
   drop leading zeros, so import the original file, not a copy saved from Excel.
 - `extracted_at` is an ISO 8601 UTC time. `download_status` is always `metadata_only`: files are not downloaded.
 - Login tokens and similar parameters are removed from links, so some links may not open directly.
+
+## How it works
+
+```mermaid
+flowchart LR
+  Page[Open Najiz page] -->|visible text| Content[Content script]
+  Panel[Side panel] -->|button press| Content
+  Content -->|records| Panel
+  Panel -->|CSV| Disk[Downloads folder]
+```
+
+1. The content script waits until the page has stopped changing, then looks for tables, cards and label/value pairs.
+2. It recognizes them by their **visible Arabic labels**, never by CSS classes. An unknown label means a field is left empty, not filled with a guess.
+3. The panel normalizes the records, merges them with earlier ones, and flags what needs review. Everything is held in memory.
+4. The ticked records are written to a CSV file through Chrome's downloads.
+
+There are no settings, environment variables or server. **Built with** TypeScript, React, [WXT](https://wxt.dev/) (Manifest V3) and Papa Parse.
+
+## Security
+
+- The extension runs on `najiz.sa` and `new.najiz.sa` only, with the permissions `downloads` and `sidePanel`.
+- Closing the panel clears the records. The exported files are not encrypted, so keep them somewhere safe.
+- Login tokens and similar parameters are removed from links.
+
+To report a vulnerability, follow the [security policy](SECURITY.md).
+
+## Development
+
+```plaintext
+entrypoints/
+  sidepanel/      the panel: React components, Arabic texts and styles
+  content.ts      answers the panel from the open page
+  background.ts   opens the panel from the toolbar
+src/
+  extractors/     labels, page detection, tables, cards and label/value pairs
+  exporters/      CSV columns and download
+  collection.ts   required fields, duplicates and merging
+  normalize.ts    page values to records
+tests/            unit tests and mock pages
+```
+
+```sh
+npm run dev            # development build with reloading
+npm test               # unit tests
+npm run typecheck
+npm run lint
+npm run format         # or format:check
+```
+
+If Najiz uses other wording, edit [`labels.ts`](src/extractors/labels.ts). The panel's **نسخ وصف بنية الصفحة (دون القيم)** button copies an outline of the page with the values masked. Review it before sharing it.
+
+**Never commit real case data.** The mock pages in `tests/fixtures/` must contain invented data only.
+
+GitHub Actions runs the linter, format check, type check, tests, both builds, a dependency audit and a secret scan on every pull request, and weekly.
+
+## License
+
+Copyright © 2026 Amr Abdeltawab. All rights reserved. The code is public for viewing and evaluation; this is not open-source software. Any other use, including building on it or using it in practice, needs written permission. See [LICENSE](LICENSE).
+
+## Author
+
+[Amr Abdeltawab](https://github.com/amr-abdeltawab-ahmed) · [amrabdeltawab.com](https://www.amrabdeltawab.com)
