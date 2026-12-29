@@ -75,7 +75,9 @@ export const COUNTED_HEADINGS: Record<RecordKind, string[]> = {
 };
 
 /** Other case page sections. SEEN: the first three. They mark where a sessions section ends. */
-export const OTHER_SECTIONS = ['طلبات الخبرة', 'الأحكام', 'الطلبات', 'المستندات', 'المرفقات', 'الأطراف'].map(normalizeLabel);
+export const OTHER_SECTIONS = ['طلبات الخبرة', 'الأحكام', 'الطلبات', 'المستندات', 'المرفقات', 'الأطراف'].map(
+  normalizeLabel,
+);
 
 /** Labels whose value is itself a party word, e.g. الصفة: المدعي. */
 const ROLE_LABELS = new Set(['الصفة', 'صفة الموكل'].map(normalizeLabel));

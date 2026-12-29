@@ -26,9 +26,29 @@ describe('layout from the Ministry manual', () => {
   it('reads each case card, and nothing from the search form', () => {
     const { records, total, unmappedLabels } = readPage(fixture('manual-cases-list')).cases!;
     expect(records).toEqual([
-      { caseNumber: '4500000001', caseDate: '1443-08-12', caseType: 'تأمين سكن', capacity: 'ممثل', court: 'المحكمة العامة التجريبية', circuitNumber: 'الدائرة الأولى' },
-      { caseNumber: '4500000002', caseDate: '1443-08-12', caseType: 'قرض أو سلف', capacity: 'المدعي', court: 'المحكمة العامة التجريبية', circuitNumber: 'الدائرة الثانية' },
-      { caseNumber: '4500000003', caseDate: '1443-08-13', caseType: 'تصفية', capacity: 'المدعى عليه', court: 'المحكمة العامة التجريبية' },
+      {
+        caseNumber: '4500000001',
+        caseDate: '1443-08-12',
+        caseType: 'تأمين سكن',
+        capacity: 'ممثل',
+        court: 'المحكمة العامة التجريبية',
+        circuitNumber: 'الدائرة الأولى',
+      },
+      {
+        caseNumber: '4500000002',
+        caseDate: '1443-08-12',
+        caseType: 'قرض أو سلف',
+        capacity: 'المدعي',
+        court: 'المحكمة العامة التجريبية',
+        circuitNumber: 'الدائرة الثانية',
+      },
+      {
+        caseNumber: '4500000003',
+        caseDate: '1443-08-13',
+        caseType: 'تصفية',
+        capacity: 'المدعى عليه',
+        court: 'المحكمة العامة التجريبية',
+      },
     ]);
     expect(total).toBe(1136);
     expect(unmappedLabels).toEqual([]);
@@ -41,7 +61,12 @@ describe('layout from the Ministry manual', () => {
 
   it('reads the unlabelled date and time of session cards and links them to the case', () => {
     expect(readPage(fixture('manual-case-details')).sessions!.records).toEqual([
-      { caseNumber: '4500000001', sessionDate: '1443/08/20', sessionTime: '12:00:00 AM', sessionType: 'جلسة الترافع الإلكتروني' },
+      {
+        caseNumber: '4500000001',
+        sessionDate: '1443/08/20',
+        sessionTime: '12:00:00 AM',
+        sessionType: 'جلسة الترافع الإلكتروني',
+      },
     ]);
     expect(readPage(fixture('manual-case-details-two-sessions')).sessions!.records).toEqual([
       expect.objectContaining({ sessionDate: '1443/08/20', sessionType: 'جلسة الترافع الإلكتروني' }),
@@ -108,7 +133,9 @@ describe('label matching never takes a neighbour for a value', () => {
 
   it('does not read a role value as a party label', () => {
     expect(
-      caseOf('<p>رقم القضية: 1</p><div><b>الصفة</b><b>المدعي</b></div><div><b>أخرى</b><b>س</b></div><p><b>المحكمة</b>: م</p>'),
+      caseOf(
+        '<p>رقم القضية: 1</p><div><b>الصفة</b><b>المدعي</b></div><div><b>أخرى</b><b>س</b></div><p><b>المحكمة</b>: م</p>',
+      ),
     ).toEqual({ caseNumber: '1', capacity: 'المدعي', court: 'م' });
   });
 
@@ -117,7 +144,10 @@ describe('label matching never takes a neighbour for a value', () => {
   });
 
   it('keeps every plaintiff', () => {
-    expect(caseOf('<p>رقم القضية: 1</p><p>المدعي: أ</p><p>المدعي: ب</p>')).toEqual({ caseNumber: '1', plaintiff: 'أ\nب' });
+    expect(caseOf('<p>رقم القضية: 1</p><p>المدعي: أ</p><p>المدعي: ب</p>')).toEqual({
+      caseNumber: '1',
+      plaintiff: 'أ\nب',
+    });
   });
 });
 

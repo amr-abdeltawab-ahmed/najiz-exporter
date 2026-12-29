@@ -251,8 +251,8 @@ export function App() {
 
       <footer>
         <p>
-          تبقى البيانات على جهازك ولا تُرسل إلى أي خادم، وتُمسح عند إغلاق هذه اللوحة. تأكد من أن لديك صلاحية تصدير
-          بيانات القضايا التي تختارها، واحفظ الملفات في مكان آمن.
+          تبقى البيانات على جهازك ولا تُرسل إلى أي خادم، وتُمسح عند إغلاق هذه اللوحة. تأكد من أن لديك صلاحية تصدير بيانات
+          القضايا التي تختارها، واحفظ الملفات في مكان آمن.
         </p>
       </footer>
     </main>
@@ -265,7 +265,11 @@ function addRecords<K extends RecordKind>(
   raw: Parameters<typeof normalize>[1][],
   context: Parameters<typeof normalize>[2],
 ) {
-  return mergeRecords(kind, existing, raw.map((record) => normalize(kind, record, context)));
+  return mergeRecords(
+    kind,
+    existing,
+    raw.map((record) => normalize(kind, record, context)),
+  );
 }
 
 function PageStatus({ detection }: { detection: Detection | 'NO_CONNECTION' | null }) {

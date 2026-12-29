@@ -1,12 +1,6 @@
 import type { RawRecord, RecordKind } from './records';
 
-export type PageType =
-  | 'CASES_LIST'
-  | 'CASE_DETAILS'
-  | 'SESSIONS_LIST'
-  | 'SESSION_DETAILS'
-  | 'DOCUMENTS'
-  | 'UNKNOWN';
+export type PageType = 'CASES_LIST' | 'CASE_DETAILS' | 'SESSIONS_LIST' | 'SESSION_DETAILS' | 'DOCUMENTS' | 'UNKNOWN';
 
 export interface Detection {
   pageType: PageType;
@@ -40,6 +34,4 @@ export type ExtractionResult =
   | { ok: false; code: FailureCode; detail?: string };
 
 export type PanelMessage =
-  | { type: 'page:detect' }
-  | { type: 'page:extract'; kind: RecordKind }
-  | { type: 'page:describe' };
+  { type: 'page:detect' } | { type: 'page:extract'; kind: RecordKind } | { type: 'page:describe' };

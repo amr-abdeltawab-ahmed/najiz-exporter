@@ -36,7 +36,9 @@ function readTable(table: Element): TableContent | null {
   );
   if (!kind) return null;
 
-  const fields = headers.map((header) => fieldFor(kind, header, true) ?? (header === normalizeLabel('رقم القضية') ? 'caseNumber' : null));
+  const fields = headers.map(
+    (header) => fieldFor(kind, header, true) ?? (header === normalizeLabel('رقم القضية') ? 'caseNumber' : null),
+  );
   const result: TableContent = {
     kind,
     element: table,
