@@ -1,0 +1,6 @@
+package-lock.json
+.output/
+.wxt/
+docs/
+tests/fixtures/
+*.md

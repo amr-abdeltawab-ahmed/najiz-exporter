@@ -11,6 +11,7 @@ export function toAsciiDigits(value: string): string {
 /** Comparison form of a label: no marks, one alef form, single spaces, no trailing colon. */
 export function normalizeLabel(value: string): string {
   return value
+    // oxlint-disable-next-line no-misleading-character-class -- removing lone marks is the point
     .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u064b-\u0652\u0640]/g, '')
     .replace(/[أإآ]/g, 'ا')
     .replace(/\s+/g, ' ')

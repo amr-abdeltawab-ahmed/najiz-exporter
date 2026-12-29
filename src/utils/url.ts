@@ -10,7 +10,7 @@ export function safeUrl(raw: string | null, base?: string): string | null {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
   url.username = '';
   url.password = '';
-  for (const name of [...url.searchParams.keys()]) {
+  for (const name of Array.from(url.searchParams.keys())) {
     if (SECRET_PARAM.test(name)) url.searchParams.delete(name);
   }
   // Single-page apps can carry parameters in the fragment as well: keep the route only.
