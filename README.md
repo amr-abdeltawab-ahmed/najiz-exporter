@@ -6,7 +6,7 @@
 **An unofficial Chrome extension that exports the Najiz case data you can already see to CSV.** A lawyer opens a page, reviews what was read, and saves it on their own computer. The interface is in Arabic.
 
 > [!IMPORTANT]
-> This is an independent project. It is not affiliated with or endorsed by Najiz, the Saudi Ministry of Justice or any other government entity. It has been tested on mock pages only, **not on a live Najiz page**. Before you use it, check the Najiz terms of use and your own duties of confidentiality.
+> This is an independent project. It is not affiliated with or endorsed by Najiz, the Saudi Ministry of Justice or any other government entity. Version 0.1.0 is a **pre-release**: it has been tested on mock pages only, and the live Najiz integration has **not been verified**. Before you use it, check the Najiz terms of use and your own duties of confidentiality.
 
 <img src=".github/images/panel.png" alt="The side panel after reading a mock cases list: three cases found, one of them flagged because its number is missing" width="380">
 
